@@ -51,7 +51,7 @@ Here are some sample code in terms of how to use them in both TPCH and TPCDS
 	```	
 
 - subQ-runtime
-	```
+	```bash
 	python compile_time_hierarchical_optimizer.py \
 	--benchmark tpcds \
 	--q_type qs_lqp_runtime \
