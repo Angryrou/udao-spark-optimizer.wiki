@@ -7,46 +7,105 @@ At the compile time, we will have two options of models:
 
 Here are some sample code in terms of how to use them in both TPCH and TPCDS
 
-## TPCH 
+## GTN+MLP
+### TPCH: 
+
+- subQ-compile
+	```bash
+	python compile_time_hierarchical_optimizer.py \
+	--benchmark tpch \
+	--q_type qs_lqp_compile \
+	--graph_choice gtn \
+	--moo_algo "div_and_conq_moo%B" \
+	--n_c_samples 128 \
+	--n_p_samples 128 \
+	--use_mlp
+	```
+
+- subQ-runtime
+	```
+	python compile_time_hierarchical_optimizer.py \
+	--benchmark tpch \
+	--q_type qs_lqp_runtime \
+	--graph_choice gtn \
+	--moo_algo "div_and_conq_moo%B" \
+	--n_c_samples 128 \
+	--n_p_samples 128 \
+	--use_mlp
+	```
+
+### TPCDS:
+
+- subQ-compile
+	```bash
+	python compile_time_hierarchical_optimizer.py \
+	--benchmark tpcds \
+	--q_type qs_lqp_compile \
+	--graph_choice gtn \
+	--moo_algo "div_and_conq_moo%B" \
+	--n_c_samples 128 \
+	--n_p_samples 128 \
+	--infer_limit 1e-5 \
+	--infer_limit_batch_size 10000 \
+	--use_mlp
+	```	
+
+- subQ-runtime
+	```
+	python compile_time_hierarchical_optimizer.py \
+	--benchmark tpcds \
+	--q_type qs_lqp_runtime \
+	--graph_choice gtn \
+	--moo_algo "div_and_conq_moo%B" \
+	--n_c_samples 128 \
+	--n_p_samples 128 \
+	--infer_limit 1e-5 \
+	--infer_limit_batch_size 10000 \	
+	--use_mlp
+	```
+
+
+
+## Ensembled Models
 
 Here is a list of examples running compile_time_hierarchical_optimizer.py with recommended model choices. The time evaluation is tested on an idle CPU node - node20 with 32 cores. I do not run it on GPU because it is not idle, and we will expect a small time improvement when running on an idle GPU node.
 
-### subQ-compile
-We got lat-WMAPE: 0.134, io-WAMPE=0.027, ~100ms for 14K theta choices in one call
-```bash
-model1=WeightedEnsemble_L2_FULL
-model2=CatBoost
-python compile_time_hierarchical_optimizer.py \
---q_type qs_lqp_compile \
---ag_model_qs_ana_latency $model1 \
---ag_model_qs_io $model2 \
---graph_choice gtn \
---infer_limit 1e-5 \
---infer_limit_batch_size 10000 \
---ag_time_limit 21600 \
---ag_sign "high_quality" \
---moo_algo "div_and_conq_moo%B" \
---n_c_samples 128 \
---n_p_samples 128
-```
+### TPCH
 
-### subQ-runtime 
-We got lat-WMAPE: 0.110, io-WMAPE: 0.0007, 6-8s for 14K theta choices in one call on node 20. We also have an internal debug choice at this [PR42](https://github.com/Angryrou/udao-spark-optimizer/pull/42)
-```bash
-model1=WeightedEnsemble_L3PO_Pareto15
-model2=ExtraTreesMSE
-python compile_time_hierarchical_optimizer.py \
---q_type qs_lqp_runtime \
---ag_model_qs_ana_latency $model1 \
---ag_model_qs_io $model2 \
---graph_choice gtn \
---infer_limit 1e-5 \
---infer_limit_batch_size 10000 \
---ag_time_limit 10800 \
---ag_sign "high_quality" \
---moo_algo "div_and_conq_moo%B" \
---n_c_samples 128 \
---n_p_samples 128
-```
+- subQ-compile: we got lat-WMAPE: 0.134, io-WAMPE=0.027, ~100ms for 14K theta choices in one call
+	```bash
+	model1=WeightedEnsemble_L2_FULL
+	model2=CatBoost
+	python compile_time_hierarchical_optimizer.py \
+	--q_type qs_lqp_compile \
+	--ag_model_qs_ana_latency $model1 \
+	--ag_model_qs_io $model2 \
+	--graph_choice gtn \
+	--infer_limit 1e-5 \
+	--infer_limit_batch_size 10000 \
+	--ag_time_limit 21600 \
+	--ag_sign "high_quality" \
+	--moo_algo "div_and_conq_moo%B" \
+	--n_c_samples 128 \
+	--n_p_samples 128
+	```
+
+- subQ-runtime: we got lat-WMAPE: 0.110, io-WMAPE: 0.0007, 6-8s for 14K theta choices in one call on node 20. We also have an internal debug choice at this [PR42](https://github.com/Angryrou/udao-spark-optimizer/pull/42)
+	```bash
+	model1=WeightedEnsemble_L3PO_Pareto15
+	model2=ExtraTreesMSE
+	python compile_time_hierarchical_optimizer.py \
+	--q_type qs_lqp_runtime \
+	--ag_model_qs_ana_latency $model1 \
+	--ag_model_qs_io $model2 \
+	--graph_choice gtn \
+	--infer_limit 1e-5 \
+	--infer_limit_batch_size 10000 \
+	--ag_time_limit 10800 \
+	--ag_sign "high_quality" \
+	--moo_algo "div_and_conq_moo%B" \
+	--n_c_samples 128 \
+	--n_p_samples 128
+	```
 
 
