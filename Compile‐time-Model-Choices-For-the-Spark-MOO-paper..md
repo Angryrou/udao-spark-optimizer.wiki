@@ -31,7 +31,7 @@ python compile_time_hierarchical_optimizer.py \
 ```
 
 ### subQ-runtime 
-We got lat-WMAPE: 0.110, io-WMAPE: 0.0007, 6-8s for 14K theta choices in one call on node 20. We also have an internal debug choices at this [PR42](https://github.com/Angryrou/udao-spark-optimizer/pull/42)
+We got lat-WMAPE: 0.110, io-WMAPE: 0.0007, 6-8s for 14K theta choices in one call on node 20. We also have an internal debug choice at this [PR42](https://github.com/Angryrou/udao-spark-optimizer/pull/42)
 ```bash
 model1=WeightedEnsemble_L3PO_Pareto15
 model2=ExtraTreesMSE
