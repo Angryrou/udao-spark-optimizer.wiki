@@ -13,7 +13,7 @@ Here is a list of examples running compile_time_hierarchical_optimizer.py with r
 
 ### TPCH
 
-- subQ-compile: we got lat-WMAPE: 0.134, io-WAMPE=0.027, ~100ms for 14K theta choices in one call
+- subQ-compile: we got lat-WMAPE: 0.134, io-WAMPE=0.027, ~100ms for 14K theta choices in one call (xput in the test set: 70K/s)
 	```bash
 	model1=WeightedEnsemble_L2_FULL
 	model2=CatBoost
@@ -31,7 +31,7 @@ Here is a list of examples running compile_time_hierarchical_optimizer.py with r
 	--n_p_samples 128
 	```
 
-- subQ-runtime: we got lat-WMAPE: 0.110, io-WMAPE: 0.0007, 6-8s for 14K theta choices in one call on node 20. We also have an internal debug choice at this [PR42](https://github.com/Angryrou/udao-spark-optimizer/pull/42)
+- subQ-runtime: we got lat-WMAPE: 0.110, io-WMAPE: 0.0007, 6-8s for 14K theta choices in one call on node 20. We also have an internal debug choice at this [PR42](https://github.com/Angryrou/udao-spark-optimizer/pull/42) (xput in the test set: 2.3K/s)
 	```bash
 	model1=WeightedEnsemble_L3PO_Pareto15
 	model2=ExtraTreesMSE
@@ -52,7 +52,7 @@ Here is a list of examples running compile_time_hierarchical_optimizer.py with r
 ### TPCDS
 
 
-- subQ-compile:
+- subQ-compile: lat-WMAEP: 0.249, io-WMAPE: 0.098, 60K/s
 	```bash
 	model1=WeightedEnsemble_L3_FULL
 	model2=CatBoost
@@ -70,6 +70,26 @@ Here is a list of examples running compile_time_hierarchical_optimizer.py with r
 	--n_c_samples 128 \
 	--n_p_samples 128
 	```
+
+- subQ-runtime: lat-WMAPE: 0.216, io-WMAPE: 0.024, 1.4K/s
+	```bash
+	model1=WeightedEnsemble_L3PO_Pareto22
+	model2=RandomForestMSE
+	python compile_time_hierarchical_optimizer.py \
+	--benchmark tpcds \
+	--q_type qs_lqp_runtime \
+	--ag_model_qs_ana_latency $model1 \
+	--ag_model_qs_io $model2 \
+	--graph_choice gtn \
+	--infer_limit 1e-5 \
+	--infer_limit_batch_size 10000 \
+	--ag_time_limit 10800 \
+	--ag_sign "high_quality" \
+	--moo_algo "div_and_conq_moo%B" \
+	--n_c_samples 128 \
+	--n_p_samples 128
+	```
+
 
 ## GTN+MLP
 ### TPCH: 
