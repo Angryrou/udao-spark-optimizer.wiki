@@ -28,7 +28,7 @@ Here is a list of examples running compile_time_hierarchical_optimizer.py with r
 	--ag_sign "high_quality" \
 	--moo_algo "div_and_conq_moo%B" \
 	--n_c_samples 128 \
-	--n_p_samples 128 \
+	--n_p_samples 128 \ 
         --clf_recall_xhold -1 # set to -1 to enable all trained classifiers
 	```
 
@@ -47,7 +47,7 @@ Here is a list of examples running compile_time_hierarchical_optimizer.py with r
 	--ag_sign "high_quality" \
 	--moo_algo "div_and_conq_moo%B" \
 	--n_c_samples 128 \
-	--n_p_samples 128 \
+	--n_p_samples 128 \ 
         --clf_recall_xhold -1 # set to -1 to enable all trained classifiers
 	```
 
@@ -70,7 +70,8 @@ Here is a list of examples running compile_time_hierarchical_optimizer.py with r
 	--ag_sign "high_quality" \
 	--moo_algo "div_and_conq_moo%B" \
 	--n_c_samples 128 \
-	--n_p_samples 128
+	--n_p_samples 128 \
+        --clf_recall_xhold -1 # set to -1 to enable all trained classifiers
 	```
 
 - subQ-runtime: lat-WMAPE: 0.216, io-WMAPE: 0.024, 1.4K/s
@@ -89,7 +90,8 @@ Here is a list of examples running compile_time_hierarchical_optimizer.py with r
 	--ag_sign "high_quality" \
 	--moo_algo "div_and_conq_moo%B" \
 	--n_c_samples 128 \
-	--n_p_samples 128
+	--n_p_samples 128 \
+        --clf_recall_xhold -1 # set to -1 to enable all trained classifiers
 	```
 
 
