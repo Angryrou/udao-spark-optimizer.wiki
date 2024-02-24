@@ -28,7 +28,8 @@ Here is a list of examples running compile_time_hierarchical_optimizer.py with r
 	--ag_sign "high_quality" \
 	--moo_algo "div_and_conq_moo%B" \
 	--n_c_samples 128 \
-	--n_p_samples 128
+	--n_p_samples 128 \
+        --clf_recall_xhold -1 # set to -1 to enable all trained classifiers
 	```
 
 - subQ-runtime: we got lat-WMAPE: 0.110, io-WMAPE: 0.0007, 6-8s for 14K theta choices in one call on node 20. We also have an internal debug choice at this [PR42](https://github.com/Angryrou/udao-spark-optimizer/pull/42) (xput in the test set: 2.3K/s)
@@ -46,7 +47,8 @@ Here is a list of examples running compile_time_hierarchical_optimizer.py with r
 	--ag_sign "high_quality" \
 	--moo_algo "div_and_conq_moo%B" \
 	--n_c_samples 128 \
-	--n_p_samples 128
+	--n_p_samples 128 \
+        --clf_recall_xhold -1 # set to -1 to enable all trained classifiers
 	```
 
 ### TPCDS
