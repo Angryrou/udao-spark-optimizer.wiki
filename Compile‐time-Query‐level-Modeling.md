@@ -1,5 +1,7 @@
 Show the most realistic setting.
 
+_note_: change file name from `eval_rule_violation.py` to `eval_model.py` to support the simpler testing.
+
 ### TPCH
 For good performance with fast inference time. lat_wmape=12.0%, io_wmape=2.7%, Taking ~0.1s to evaluate test set.
 
