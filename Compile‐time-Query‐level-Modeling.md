@@ -5,7 +5,7 @@ For good performance with fast inference time. lat_wmape=12.0%, io_wmape=2.7%, T
 
 ```bash
 # best in time constraint
-python eval_model.py \
+python eval_rule_violation.py \
 --benchmark tpch \
 --ag_sign medium_quality \
 --infer_limit 1e-5 \
@@ -14,7 +14,7 @@ python eval_model.py \
 --ag_model_q_io CatBoost
 
 # best
-python eval_model.py \
+python eval_rule_violation.py \
 --benchmark tpch \
 --ag_sign high_quality \
 --infer_limit 1e-5 \
@@ -29,7 +29,7 @@ python eval_model.py \
 For good performance with fast inference time. lat_wmape=15.5%, io_wmape=2.8%, Taking ~0.11s to evaluate test set.
 ```bash 
 # best within time constraints
-python eval_model.py \
+python eval_rule_violation.py \
 --benchmark tpcds \
 --ag_sign medium_quality \
 --infer_limit 1e-5 \
@@ -38,7 +38,7 @@ python eval_model.py \
 --ag_model_q_io CatBoost
 
 # best
-python eval_model.py \
+python eval_rule_violation.py \
 --benchmark tpcds \
 --ag_sign high_quality \
 --infer_limit 1e-5 \
